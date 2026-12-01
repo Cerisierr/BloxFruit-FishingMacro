@@ -1,76 +1,75 @@
-# 🎣 CeriFish — Blox Fruits Fishing Macro
+<h1 align="center">
+  <img src=".github/readme/banner.png" width="100%" alt="CeriFish">
+</h1>
 
-AutoHotkey v2 macro for **Blox Fruits**: auto-fishing, auto-quest (Angler), bait/sell, chest collection and Discord reports.
+<p align="center">A Windows fishing macro for Blox Fruits, with a dashboard for setup, controls, and session logs.</p>
 
-**Version 1.33.2** · [Full changelog](CHANGELOG.md)
+<p align="center">
+  <a href="CHANGELOG.md"><img alt="Version 1.33.2" src="https://img.shields.io/badge/Version-1.33.2-23689E?style=for-the-badge"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/Platform-Windows-23689E?style=for-the-badge">
+  <a href="https://www.autohotkey.com/"><img alt="AutoHotkey v2" src="https://img.shields.io/badge/AutoHotkey-v2-674BA0?style=for-the-badge"></a>
+</p>
 
-![CeriFish dashboard](images/dashboard-preview.png)
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#preview">Preview</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="#links">Links</a>
+</p>
+
 
 ## Features
 
-- Auto-cast (optional Perfect Cast), bite detection, automatic reel control
-- Optional rod skill (Z) at the start of every reel
-- Treasure chest collection
-- Auto-quest at the Angler (all 4 quest types, survives restarts)
-- Auto-buy bait and auto-sell fish, with live bait, money and level tracking
-- Discord webhook: live messages, **hourly report** (money, levels, quests), error alerts with screenshot
-- Safety: death detection, re-anchoring after a missed bite, safety stop
-- Control panel with themes, built-in updater (asks first, keeps a backup)
+- Automates casting, bite detection, and reeling. Perfect Cast and the rod skill are optional.
+- Handles Angler quests, bait purchases, fish sales, and treasure chests according to your settings.
+- Tracks bait, money, and levels in the dashboard. An optional Discord webhook sends session reports and error alerts.
+- Rechecks position after a missed bite and can stop when a session cannot safely continue.
 
-## Requirements
+## Preview
 
-- Windows + [AutoHotkey v2.0+](https://www.autohotkey.com/)
-- Roblox in **windowed or borderless fullscreen**
-- Resolution profile: `Auto`, `1920x1080`, `2560x1440` or `1366x768` (must match the game area)
+<p align="center">
+  <img src="images/dashboard-preview.png" width="100%" alt="CeriFish dashboard showing session statistics and setup controls in the Obsidian theme">
+</p>
 
 ## Quick start
 
-1. Install AutoHotkey v2 and download this repo. Keep `BloxFishing.ahk`, `BloxFishing.html`, `modules/` and `images/` **in the same folder**.
-2. Open Blox Fruits, equip your rod, turn **Shift Lock OFF**.
-3. Run `BloxFishing.ahk` and accept the administrator prompt.
-4. Pick your NPC, bait, rod slot and resolution (settings save automatically).
-5. Stand at the NPC as shown below, with **Interact** visible. Keep the camera still.
-6. Click **Check setup**, then press **F2**.
+1. Install [AutoHotkey v2](https://www.autohotkey.com/) on Windows and download this repository. Keep `BloxFishing.ahk`, `BloxFishing.html`, `modules/`, and `images/` together.
+2. Open Blox Fruits in windowed or borderless fullscreen mode. Equip your rod and turn **Shift Lock** off.
+3. Run `BloxFishing.ahk` and accept the Windows administrator prompt.
+4. Select the NPC, bait, rod hotbar slot, and resolution profile. Use **Auto**, **1920 × 1080**, **2560 × 1440**, or **1366 × 768** to match the game area.
+5. Stand directly in front of the NPC on the edge of the white circle, with **Interact** visible. Keep the camera still.
+6. Click **Check setup**, then press **F2** with Roblox focused.
 
-## Standing position
-
-Stand **on the edge of the white circle**, in a **straight line in front of the NPC**:
-
-![Standing position](images/anchor-reference.png)
-
-- Too close: the dialogue reopens while casting
-- Too far: the anchor fails
-- On a diagonal: the position drifts after every push
-
-If the camera faces the dock after the NPC dialogue, set Roblox **Camera Mode → Follow**.
+<p align="center">
+  <img src="images/anchor-reference.png" width="460" alt="Player standing directly in front of the NPC at the edge of the interaction circle">
+</p>
 
 ## Controls
 
 | Key | Action |
-|---|---|
-| `F2` | Start / Stop |
-| `F3` | Pause / Resume |
+| --- | --- |
+| `F2` | Start or stop |
+| `F3` | Pause or resume |
 | `F4` | Quit |
-| `F8` | Toggle debug log file |
-
-## Latest changes (v1.33.2)
-
-- New CeriFish logo with a transparent background, also used for the window and taskbar icon.
-- Fixed the bite marker being missed when the "!" was on screen (v1.33.1).
-- Refreshed the dashboard preview (Obsidian theme).
+| `F8` | Toggle the debug log file |
 
 ## Troubleshooting
 
-- **Doesn't click Roblox:** run as administrator, start it after Roblox, keep Roblox focused.
-- **Bar or bite not detected:** check the resolution profile and use **Check setup**. Try toggling **Faster bite reaction**.
-- **Shift Lock can't be verified:** it must be OFF before F2, and enabled in Roblox settings.
-- **Wrong rod:** set **Rod hotbar slot**.
-- **Macro stopped:** see the `errors/` folder (screenshot taken at the problem; also sent to Discord).
+- If the NPC dialogue reopens during casting, move slightly back. Move closer if position checks fail. Stay in line with the NPC.
+- If the camera faces the dock after closing the dialogue, set Roblox **Camera Mode** to **Follow**.
+- If CeriFish misses the bite marker or reel bar, check the resolution profile and rerun **Check setup**. Try toggling **Faster bite reaction**.
+- If the macro stops, check the **Logs** page and any captures in `errors/`. Include the version, resolution profile, and relevant log lines when reporting a problem.
 
-## Reporting a bug
+## Technology
 
-Open a GitHub issue with the **log** (Logs page or `errors/debug`), a screenshot or clip, your resolution profile and the macro version.
+[AutoHotkey v2](https://www.autohotkey.com/) runs the macro and manages Windows input. The dashboard uses HTML, CSS, and JavaScript.
 
-## Credits
+## Links
 
-Created with assistance from **Claude by Anthropic**.
+- [Changelog](CHANGELOG.md)
+- [Report an issue](https://github.com/Cerisierr/BloxFruit-FishingMacro/issues)
+- [Interactive dashboard demo](https://ceribot.website/html/cerifish.html)
+
+Created with assistance from Claude by Anthropic.
